@@ -9,8 +9,14 @@ jax.config.update("jax_enable_x64", True)
 
 data = load_experiment_data("summary_by_condition.csv")
 
+### NOTE ###
+# In the writeup, we use the term "fitness". With this code, we use
+# the naming convention "competence" as to not confuse the variables
+# for the various f functions used in U1, U2, etc.
+
 # Variable defs
-G = C = S = P = O = jnp.linspace(0, 1, 10)
+# grit, competence, stakes, pain, obstruction
+G = C = S = P = O = jnp.linspace(0, 1, 10) 
 A = jnp.array([0, 1]) # 0 = quit, 1 = compete
 T = jnp.array([0, 1, 2]) # 0 = grit, 1 = competence, 2 = stakes
 
@@ -24,7 +30,7 @@ def f2(g, k):
 def U2(a, c, s, g, p, o, k):
     return a * (c * s - (p + o) * f2(g, k)) 
 def U3(a, c, s, g, p, o, k):
-    return 0.0 * a
+    return a * (c * s - (p + o))
 
 
 @memo
@@ -38,7 +44,7 @@ def additive_model[t: T, p: P, o: O, ao: A](kappa, k):
         ath: chooses(a in A, wpp=exp(U1(a, c, s, g, p, o, k) / kappa))
     ]
     obs: observes [ath.a] is ao
-    return obs[E[pick(t, ath.g, ath.c, ath.s)]]
+    return obs[E[pick(t, ath.g, ath.c, ath.s)]] # expected grit
 
 
 @memo
@@ -77,6 +83,7 @@ K_BOUNDS = {"additive": (0.0, 5.0), "discount": (0.0, 1.0), "ignorant": (0.0, 1.
 # discount: 0 = grit has no effect, 1 = grit negates all cost
 # ignorant: only exists for iteration purposes
 
+# keep "gives up" (0) in every outcome split
 SPLITS = {"wins": [0, 3], "loses": [1, 3], "ties": [2, 3], "all": [0, 1, 2, 3]}
 
 # Grid search:
@@ -120,7 +127,6 @@ def show_predictions(name, kappa, k):
 
 
 if __name__ == "__main__":
-    print(G)
     # sanity check, should equal 0.5
     # E = models["additive"](0.3, 0.8)
     # print(E.shape, "grit at p=o=0, competed:", E[0, 0, 0, 1])

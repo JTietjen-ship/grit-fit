@@ -4,9 +4,9 @@ import jax.numpy as jnp
 import numpy as np
 
 LEVEL_TO_IDX = {
-    "Low": 2,    # 0.2 (adjust to match your vignette calibration)
-    "Med": 5,    # 0.5
-    "High": 8,   # 0.8
+    "Low": 2,
+    "Med": 5,
+    "High": 8,
 }
 
 QUESTION_TO_AXIS = {
