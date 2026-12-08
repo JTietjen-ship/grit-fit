@@ -13,11 +13,11 @@ df = pd.read_csv(CSV)
 df["Outcome"] = df["Outcome"].str.lower()
 df["ci"] = 1.96 * df["SD"] / np.sqrt(df["n"])        # 95% CI of each cell mean
 
-fig, axes = plt.subplots(1, 4, figsize=(16, 4.5), sharey=True)
+fig, axes = plt.subplots(2, 2, figsize=(10, 8), sharey=True)
 x = np.arange(len(CONDS))
 width = 0.26
 
-for ax, outcome in zip(axes, OUTCOMES):
+for ax, outcome in zip(axes.flat, OUTCOMES):
     for i, trait in enumerate(TRAITS):
         vals, cis = [], []
         for pain, obst in CONDS:
@@ -33,8 +33,9 @@ for ax, outcome in zip(axes, OUTCOMES):
     ax.set_title(outcome)
     ax.set_ylim(1, 10)
 
-axes[0].set_ylabel("mean rating (1-10)")
-axes[0].legend(fontsize=8, loc="upper left")
+for row in range(2):
+    axes[row, 0].set_ylabel("mean rating (1-10)")
+axes[0, 0].legend(fontsize=8, loc="upper left")
 fig.suptitle("Human ratings by outcome, pain, and obstruction (error bars: 95% CI)")
 fig.tight_layout()
 fig.savefig("fig1_human_data.png", dpi=150)
