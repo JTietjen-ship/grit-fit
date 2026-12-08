@@ -42,7 +42,14 @@ fits = fit_models(FIT_SPLIT)
 x = np.arange(len(CONDS))
 bar_colors = ["lightgray" if a else "#e3c4c4" for _, _, a in CONDS]
 
-fig, axes = plt.subplots(1, 3, figsize=(17, 5), sharey=True)
+fig, axd = plt.subplot_mosaic(
+    [["A", "A", "B", "B"],
+     [".", "C", "C", "."]],
+    figsize=(12, 8.5),
+    sharey=True,
+)
+axes = [axd["A"], axd["B"], axd["C"]]
+
 for q, (ax, trait) in enumerate(zip(axes, TRAITS)):
     obs = [observed(trait, p, o, a) for p, o, a in CONDS]
     ax.bar(x, [m for m, _ in obs], yerr=[1.96 * s for _, s in obs],
@@ -59,6 +66,8 @@ for q, (ax, trait) in enumerate(zip(axes, TRAITS)):
     ax.set_ylim(1, 10)
 
 axes[0].set_ylabel("rating (1-10)")
+axes[2].set_ylabel("rating (1-10)")
+axes[2].tick_params(labelleft=True)
 handles = [Patch(facecolor="lightgray", edgecolor="gray", label="observed: compete (wins/loses/ties pooled)"),
            Patch(facecolor="#e3c4c4", edgecolor="gray", label="observed: gives up")]
 for name, (kappa, k) in fits.items():
@@ -67,7 +76,7 @@ for name, (kappa, k) in fits.items():
     handles.append(plt.Line2D([], [], marker=marker, color=color, linestyle="", label=label))
 axes[0].legend(handles=handles, fontsize=7.5, loc="upper left")
 
-fig.suptitle(f"Model predictions vs. observed ratings (parameters fitted to grit on the '{FIT_SPLIT}' split)")
+fig.suptitle(f"Model predictions vs. observed ratings (parameters fitted to all latents on the '{FIT_SPLIT}' split)")
 fig.tight_layout()
 fig.savefig("fig4_predictions.png", dpi=150)
 plt.show()
