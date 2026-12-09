@@ -78,5 +78,5 @@ axes[0].legend(handles=handles, fontsize=7.5, loc="upper left")
 
 fig.suptitle(f"Model predictions vs. observed ratings (parameters fitted to all latents on the '{FIT_SPLIT}' split)")
 fig.tight_layout()
-fig.savefig("fig4_predictions.png", dpi=150)
+fig.savefig("figures/fig4_predictions.png", dpi=150)
 plt.show()

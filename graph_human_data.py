@@ -38,5 +38,5 @@ for row in range(2):
 axes[0, 0].legend(fontsize=8, loc="upper left")
 fig.suptitle("Human ratings by outcome, pain, and obstruction (error bars: 95% CI)")
 fig.tight_layout()
-fig.savefig("fig1_human_data.png", dpi=150)
+fig.savefig("figures/fig1_human_data.png", dpi=150)
 plt.show()

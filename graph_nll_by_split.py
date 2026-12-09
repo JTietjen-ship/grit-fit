@@ -19,7 +19,7 @@ def fit_split(split_name):
     return nlls
 
 
-def fig_nll(all_nlls, fname="fig_nll.png"):
+def fig_nll(all_nlls, fname="fig_nll.png", output_path="figures"):
     """NLL per model within each split (lower is better)."""
     splits = list(all_nlls)
     width = 0.25
@@ -34,7 +34,7 @@ def fig_nll(all_nlls, fname="fig_nll.png"):
     ax.set_title("Model comparison on grit ratings (compare within a split only)")
     ax.legend()
     fig.tight_layout()
-    fig.savefig(fname, dpi=150)
+    fig.savefig(output_path / fname, dpi=150)
 
 
 if __name__ == "__main__":
